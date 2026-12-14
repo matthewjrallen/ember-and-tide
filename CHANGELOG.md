@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1
+
+- Added automated Visual Studio Marketplace publishing with GitHub Actions and Trusted Publishing (OIDC). Stable release tags trigger validation of both themes and packaging of the VSIX before it is published to the Marketplace and attached to the corresponding GitHub release.
+
 ## 1.0.0
 
 - Introduced Ember & Tide Dark and Ember & Tide Light for Visual Studio Code.
