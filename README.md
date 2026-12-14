@@ -78,7 +78,38 @@ Ember & Tide was created by Matthew Allen. The palettes draw inspiration from **
 
 This build is available for local evaluation. The reference theme’s redistribution terms remain unverified. See the [project licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) before public distribution.
 
-The tag workflow packages `v<version>` and attaches the VSIX to a draft GitHub release or an existing release for that tag. Marketplace and Open VSX publication require manual publisher or namespace setup and licensing clearance. The proposed identifier is `matthewjrallen.ember-and-tide`.
+## Release process
+
+1. Confirm public distribution clearance before the first Marketplace release. If the repository stays private, use publicly accessible HTTPS URLs for the images in the Marketplace README.
+2. Update the version in `package.json` and `package-lock.json`, and record the changes in `CHANGELOG.md`. Open a release PR and wait for approval and CI to pass.
+3. After merging to `main`, tag the approved release commit with the same stable version and push that tag. For a release whose manifest version is `1.0.1`, run these commands on that commit.
+
+   ```sh
+   git tag -a v1.0.1 -m "Ember & Tide 1.0.1"
+   git push origin refs/tags/v1.0.1
+   ```
+
+The workflow checks that the tag points to a commit on `main`, that the version matches the manifest, and that both themes and the VSIX pass validation. It publishes that VSIX to the Marketplace using GitHub OIDC, then attaches the same workflow artifact to a GitHub release for the tag. It creates a draft when there is no release yet. Review the draft and publish it on GitHub when ready.
+
+To retry an approved release manually after `publish.yml` is on `main`, run `gh workflow run publish.yml --ref v1.0.1` using the existing tag. Branch runs and pull requests cannot publish. Retries skip an existing Marketplace version and preserve a VSIX that is already attached to the GitHub release.
+
+### Marketplace Trusted Publishing
+
+1. Sign in to [Manage Publishers & Extensions](https://marketplace.visualstudio.com/manage) with an account that can manage the `matthewjrallen` publisher.
+2. Open **matthewjrallen**, select **Trusted Publishing**, and expand **Create**.
+3. Enter the following values and select **Create**.
+
+   | Field | Value |
+   | --- | --- |
+   | Policy name | `Ember & Tide Marketplace release` |
+   | Repository owner | `matthewjrallen` |
+   | Repository | `ember-and-tide` |
+   | Workflow | `publish.yml` |
+   | Environment | Leave blank |
+
+Create the policy when the approved first release is ready. For a private repository, the workflow must complete its first successful token exchange within 48 hours of policy creation. That exchange activates the policy. GitHub supplies the short-lived OIDC credential for `matthewjrallen.ember-and-tide`. [Microsoft’s Trusted Publishing instructions](https://code.visualstudio.com/api/working-with-extensions/publishing-extension#publish-with-github-actions-and-trusted-publishing)
+
+Open VSX publication is separate and outside this workflow.
 
 ## Report an issue
 
