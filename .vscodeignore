@@ -1,0 +1,10 @@
+**/*
+!package.json
+!README.md
+!CHANGELOG.md
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!themes/*.json
+!assets/icon.png
+!assets/palette-*.png
+!assets/screenshots/*.png

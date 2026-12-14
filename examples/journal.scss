@@ -1,0 +1,15 @@
+@use "sass:color";
+
+$shore: #208096;
+
+@mixin underline($accent: $shore) {
+  text-decoration-color: color.adjust($accent, $lightness: -10%);
+}
+
+.journal {
+  --rail: #{$shore};
+  &__link:focus-visible {
+    @include underline;
+    outline: 2px solid var(--rail);
+  }
+}

@@ -1,0 +1,9 @@
+{% extends "layout.njk" %}
+{% block main %}
+  {# Escape station names supplied by the feed. #}
+  {% for reading in readings %}
+    <time datetime="{{ reading.date | escape }}">{{ reading.label | upper }}</time>
+  {% else %}
+    <p>No readings yet.</p>
+  {% endfor %}
+{% endblock %}

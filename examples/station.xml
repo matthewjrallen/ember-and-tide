@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<stations xmlns:tide="urn:coast:tides">
+  <!-- Reference readings -->
+  <tide:station id="lid-04" active="true">Lido &amp; East</tide:station>
+</stations>

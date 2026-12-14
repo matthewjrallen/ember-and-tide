@@ -1,0 +1,9 @@
+{% extends "layout.twig" %}
+{% block main %}
+  {# Latest readings from the harbour. #}
+  {% set title = "Tide report" %}
+  <h2>{{ title|e }}</h2>
+  {% for reading in readings %}
+    <p>{{ reading.station|e }}: {{ reading.height|number_format(2) }} m</p>
+  {% endfor %}
+{% endblock %}

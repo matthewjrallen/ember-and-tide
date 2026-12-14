@@ -1,0 +1,10 @@
+# Coastal station configuration
+station: &lido
+  code: lid-04
+  approved: true
+  range: [0.45, 2.35]
+  description: |
+    Lido East water level sensor
+south_pier:
+  <<: *lido
+  code: bay-07

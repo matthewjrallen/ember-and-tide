@@ -1,0 +1,9 @@
+$rail: #208096
+
+=focus-ring($stroke)
+  outline: 2px solid $stroke
+  outline-offset: 3px
+
+.journal
+  &__link:focus-visible
+    +focus-ring($rail)

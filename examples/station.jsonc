@@ -1,0 +1,6 @@
+{
+  // Only verified readings appear in the journal.
+  "verifiedOnly": true,
+  "threshold": 1.5,
+  "stations": ["lid-04", "bay-07"],
+}

@@ -1,0 +1,16 @@
+:root {
+  --tide-ink: #3d4652;
+  --tide-accent: #208096;
+  --journal-gap: clamp(1rem, 3vw, 2rem);
+}
+
+.tide-journal[data-stage="flood"] > .tide-journal__entries {
+  display: grid;
+  gap: var(--journal-gap);
+  color: var(--tide-ink);
+}
+
+.tide-journal a:is(:hover, :focus-visible) {
+  color: var(--tide-accent);
+  text-decoration-thickness: 0.15em;
+}

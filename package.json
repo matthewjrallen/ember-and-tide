@@ -1,0 +1,31 @@
+{
+  "name": "ember-and-tide",
+  "displayName": "Ember & Tide",
+  "description": "A refined, warm dark theme and a calming coastal light theme, designed for comfortable, focused development.",
+  "version": "1.0.0",
+  "publisher": "matthewjrallen",
+  "author": "Matthew Allen",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["Themes"],
+  "keywords": ["dark theme", "light theme", "wordpress", "php", "ember", "coastal"],
+  "icon": "assets/icon.png",
+  "galleryBanner": { "color": "#1c1718", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/matthewjrallen/ember-and-tide.git" },
+  "bugs": { "url": "https://github.com/matthewjrallen/ember-and-tide/issues" },
+  "homepage": "https://github.com/matthewjrallen/ember-and-tide#readme",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:generated": "node scripts/build.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "package": "npm run build && npm run validate && vsce package --no-dependencies",
+    "validate:vsix": "node scripts/validate.mjs --vsix"
+  },
+  "devDependencies": { "@vscode/vsce": "4.1.1" },
+  "contributes": {
+    "themes": [
+      { "label": "Ember & Tide Dark", "uiTheme": "vs-dark", "path": "./themes/ember-and-tide-dark-color-theme.json" },
+      { "label": "Ember & Tide Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-light-color-theme.json" }
+    ]
+  }
+}
