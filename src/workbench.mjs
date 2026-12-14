@@ -1,3 +1,5 @@
+import { workbenchDetails } from './workbench-details.mjs';
+
 export function workbench(p) {
   const colors = {};
   function set(color, ids) {
@@ -30,7 +32,7 @@ export function workbench(p) {
   set(p.raised, `
     input.background dropdown.background settings.textInputBackground settings.numberInputBackground
     settings.checkboxBackground keybindingLabel.background editorWidget.background editorSuggestWidget.background
-    editorHoverWidget.background modernEditorTab.activeBackground modernEditorTab.activeActionBackground
+    editorHoverWidget.background
     notifications.background notificationToast.border quickInput.background quickInputTitle.background
     menu.background peekViewTitle.background peekViewResult.background chat.requestBackground
     inlineChat.background editorStickyScrollHover.background
@@ -129,17 +131,18 @@ export function workbench(p) {
     extensionButton.prominentForeground
   `);
   set(p.selection, `
-    selection.background editor.selectionBackground terminal.selectionBackground list.activeSelectionBackground
+    selection.background list.activeSelectionBackground
     quickInputList.focusBackground menu.selectionBackground editorSuggestWidget.selectedBackground
     peekViewResult.selectionBackground checkbox.background inputOption.activeBackground
   `);
+  set(alpha(p.selection, 'ed'), `editor.selectionBackground terminal.selectionBackground`);
   set(p.text, `inputOption.activeForeground`);
   set(p.inactiveSelection, `
-    editor.inactiveSelectionBackground list.inactiveSelectionBackground list.focusBackground
-    terminal.inactiveSelectionBackground tab.selectedBackground modernEditorTab.selectedActionBackground
+    list.inactiveSelectionBackground list.focusBackground tab.selectedBackground modernEditorTab.selectedActionBackground
   `);
-  set(p.raised, `editorWidget.resizeBorder`);
-  set(p.canvas, `modernTab.activeBackground`);
+  set(alpha(p.inactiveSelection, 'c8'), `editor.inactiveSelectionBackground terminal.inactiveSelectionBackground`);
+  set(p.controlBorder, `editorWidget.resizeBorder`);
+  set(p.canvas, `modernTab.activeBackground modernEditorTab.activeBackground modernEditorTab.activeActionBackground`);
   set(p.guide, `
     editorIndentGuide.background1 editorRuler.foreground tree.indentGuidesStroke
     tree.inactiveIndentGuidesStroke
@@ -246,7 +249,8 @@ export function workbench(p) {
   set(p.accent, `notebook.cellInsertionIndicator textBlockQuote.border`);
   set(p.success, `notebookStatusSuccessIcon.foreground`);
   set(p.error, `notebookStatusErrorIcon.foreground`);
-  set(p.canvas, `terminalCursor.background agentsPanel.background activeSessionView.background`);
+  set(p.onAction, `terminalCursor.background`);
+  set(p.canvas, `agentsPanel.background activeSessionView.background`);
   set(p.chrome, `agents.background inactiveSessionView.background chat.requestBubbleBackground`);
   set(p.raised, `agentsChatInput.background agentsNewSessionButton.background`);
   set(p.hover, `agentsNewSessionButton.hoverBackground chat.requestBubbleHoverBackground`);
@@ -265,6 +269,8 @@ export function workbench(p) {
   set(p.syntax.constant, `markdownAlert.important.foreground`);
   set(p.warning, `markdownAlert.warning.foreground`);
   set(p.error, `markdownAlert.caution.foreground`);
+
+  workbenchDetails(p, set);
 
   const ansi = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White'];
   for (const [index, color] of p.ansi.entries()) {

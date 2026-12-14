@@ -1,18 +1,15 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { workbench } from '../src/workbench.mjs';
 import { syntax } from '../src/syntax.mjs';
-import dark from '../src/palettes/dark.mjs';
-import light from '../src/palettes/light.mjs';
+import { collection } from '../src/palettes/index.mjs';
 
-const manifest = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
 const check = process.argv.includes('--check');
 
-for (const { label, path, uiTheme } of manifest.contributes.themes) {
-  const palette = uiTheme === 'vs-dark' ? dark : light;
+for (const { label, path, appearance, palette } of collection) {
   const theme = {
     $schema: 'vscode://schemas/color-theme',
     name: label,
-    type: uiTheme === 'vs-dark' ? 'dark' : 'light',
+    type: appearance,
     colors: workbench(palette),
     ...syntax(palette)
   };

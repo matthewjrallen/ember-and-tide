@@ -1,63 +1,74 @@
 # Ember & Tide
 
-A refined, warm dark theme and a calming coastal light theme, designed for comfortable, focused development.
+Ember & Tide is an independently designed collection of eight colour themes for Visual Studio Code. Four colour families pair light and dark appearances with softly tinted surfaces, distinct syntax colours and clear focus states. Each theme carries its palette through the editor, integrated terminal and workbench.
 
-Ember & Tide pairs cocoa and coral with linen and coastal teal. Both variants style the editor, workbench and integrated terminal. The syntax rules give mixed PHP and HTML, WordPress templates, CSS and TypeScript a consistent set of colours across TextMate and semantic highlighting.
+## Ember & Tide
 
-## Dark
+Warm charcoal and coral in Dark. Linen, slate and coastal teal in Light. Both use herbal greens for strings and warm copper tones for numbers.
 
-Cocoa surfaces frame warm text. Coral marks focus and active controls, with sage strings, teal calls and amber types.
+| Dark | Light |
+| --- | --- |
+| ![Ember & Tide Dark in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-dark.png) | ![Ember & Tide Light in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-light.png) |
+| ![Ember & Tide Dark editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-dark.png) | ![Ember & Tide Light editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-light.png) |
 
-![Ember & Tide Dark in VS Code with a WordPress template open](assets/screenshots/dark.png)
+## Amethyst
 
-![Ember & Tide Dark swatches for canvas, sidebar, text, accent, string and function](assets/palette-dark.png)
+Plum and lavender surfaces with violet controls, pink constants and cool blue function calls.
 
-## Light
+| Dark | Light |
+| --- | --- |
+| ![Amethyst Dark in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-amethyst-dark.png) | ![Amethyst Light in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-amethyst-light.png) |
+| ![Amethyst Dark editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-amethyst-dark.png) | ![Amethyst Light editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-amethyst-light.png) |
 
-Ivory and linen surfaces keep the editor soft, with slate text and a coastal teal focus colour.
+## Golden Hour
 
-![Ember & Tide Light in VS Code with a WordPress template open](assets/screenshots/light.png)
+Toasted neutrals and late-afternoon gold. The light variant pairs deep amber text with brighter gold focus indicators.
 
-![Ember & Tide Light swatches for canvas, sidebar, text, accent, string and function](assets/palette-light.png)
+| Dark | Light |
+| --- | --- |
+| ![Golden Hour Dark in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-golden-hour-dark.png) | ![Golden Hour Light in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-golden-hour-light.png) |
+| ![Golden Hour Dark editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-golden-hour-dark.png) | ![Golden Hour Light editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-golden-hour-light.png) |
 
-## Install and select a theme
+## Verdant
 
-Requires VS Code 1.100 or later. Build the VSIX using the development instructions below, then run:
+Quiet, grey-green surfaces with mint or emerald controls, leafy strings and cooler cyan function calls.
+
+| Dark | Light |
+| --- | --- |
+| ![Verdant Dark in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-verdant-dark.png) | ![Verdant Light in VS Code with a WordPress template and TypeScript open](assets/screenshots/ember-and-tide-verdant-light.png) |
+| ![Verdant Dark editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-verdant-dark.png) | ![Verdant Light editor, sidebar, text and accent swatches](assets/palette-ember-and-tide-verdant-light.png) |
+
+## Install and choose a theme
+
+Requires VS Code 1.100 or later. Install Ember & Tide from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=matthewjrallen.ember-and-tide) when 1.1.0 is available, or build and install the VSIX locally.
 
 ```sh
-code --install-extension ember-and-tide-1.0.0.vsix
+code --install-extension ember-and-tide-1.1.0.vsix
 ```
 
-You can also open the Extensions view, choose **Install from VSIX…** from its menu, and select the package. Open **Preferences: Color Theme** from the Command Palette and choose **Ember & Tide Dark** or **Ember & Tide Light**.
+You can also choose **Install from VSIX…** from the Extensions view menu. Open **Preferences: Color Theme** in the Command Palette, type **Ember & Tide**, and select any of the eight themes. The original **Ember & Tide Dark** and **Ember & Tide Light** retain their names.
 
-For automatic switching with your system appearance, add these entries to your user `settings.json`:
+### Follow system appearance
+
+Enable **Window: Auto Detect Color Scheme** and set **Workbench: Preferred Dark Color Theme** and **Workbench: Preferred Light Color Theme** to your chosen pair. For Amethyst, put these entries in your user `settings.json`.
 
 ```json
 {
   "window.autoDetectColorScheme": true,
-  "workbench.preferredDarkColorTheme": "Ember & Tide Dark",
-  "workbench.preferredLightColorTheme": "Ember & Tide Light"
+  "workbench.preferredDarkColorTheme": "Ember & Tide Amethyst Dark",
+  "workbench.preferredLightColorTheme": "Ember & Tide Amethyst Light"
 }
 ```
 
-## Language coverage
+## Languages and readability
 
-- PHP and WordPress templates, including PHP embedded in HTML
-- HTML, CSS, SCSS, Sass, JavaScript, TypeScript, JSX and TSX
-- JSON, JSONC, YAML, XML, SVG, Markdown, Nunjucks and Twig
-- SQL, Bash, Zsh, Swift, Python, Dockerfiles, INI and environment files
+The syntax system pairs TextMate scopes with semantic token colours for functions, classes, types, properties, parameters and other symbols. The rules cover PHP, mixed PHP and HTML in WordPress templates, CSS, SCSS, JavaScript, TypeScript, Swift, Python, SQL, Bash, Zsh, JSON, YAML, Markdown, XML and SVG. Nunjucks, Twig and indentation-based Sass use the grammar supplied by your installed language extension. Intelephense can provide semantic tokens for PHP symbols.
 
-The theme uses the TextMate grammars and semantic token providers available in your editor. Indentation-based Sass, Nunjucks and Twig require a grammar extension. To inspect SVG source, reopen the image with the text editor. When a provider such as Intelephense supplies semantic tokens, the theme maps standard token types for symbols such as functions, methods, classes, properties and parameters. The `examples/` folder covers all the file types listed above.
+The validator checks text contrast at 4.5:1 for syntax roles against the editor, current line and selection. It checks representative workbench states, all 16 ANSI colours and 3:1 focus and diagnostic indicators. Error, warning, information and Git states share their own semantic palette across each appearance.
 
-## Readability
+## Develop and contribute
 
-The validator checks normal-text contrast against editor, current-line and selected backgrounds. It also checks representative workbench states and all ANSI foreground colours on the terminal background. Focus and diagnostic indicators have separate 3:1 checks. VS Code supplies Git letter badges and diff insertion/deletion markers alongside the theme colours.
-
-The dark editor keeps the reference canvas `#151011` and coral `#ff6b4a`. Its muted text uses the lighter `#a49591` for comments and inactive labels. The light editor keeps linen `#faf6ee` and source teal `#208096`. Buttons and links use deeper teal `#186b7e`, and secondary text uses `#5d646b` to hold contrast across tinted surfaces.
-
-## Local development
-
-Use Node.js 22 or later. Open this directory in VS Code and press **F5** to launch **Preview Ember & Tide** with the sample files in an Extension Development Host.
+Use Node.js 22 or later and the `unzip` CLI. F5 in VS Code launches **Preview Ember & Tide**, an Extension Development Host with fixtures from `examples/`.
 
 ```sh
 npm ci
@@ -68,30 +79,30 @@ npm run package
 npm run validate:vsix
 ```
 
-The build reads the two palettes in `src/palettes/` and shared mappings in `src/`. Commit the regenerated files in `themes/` when changing their source. The validator checks workbench IDs against a snapshot of the [official VS Code Theme Color reference](https://code.visualstudio.com/api/references/theme-color), dated 14 December 2026. VSIX validation uses the `unzip` CLI. The official `@vscode/vsce` packager is the sole direct development dependency.
+Edit family palettes in `src/palettes/collection.mjs` and shared semantic and terminal roles in `src/palettes/index.mjs`. The shared workbench and syntax modules turn those roles into theme rules. For a new family, define the light and dark variants, register their labels and paths in `package.json`, add screenshots and swatches, then rebuild. Commit the regenerated `themes/` files with the source changes.
 
-For a manual visual pass, open `examples/tide-journal.php` and `examples/tides.ts` in the development host. Use **Developer: Inspect Editor Tokens and Scopes** on PHP tags, calls, interpolations and CSS custom properties. Check Find, Quick Pick, terminal output and a side-by-side diff in each variant.
+The validator covers the 14 December 2026 snapshot of the documented workbench colour IDs. It preserves the editor's syntax colours within selections and secondary search matches and leaves the global high-contrast overlays to VS Code. The extension is declarative. The official VS Code packager is its sole direct development dependency. [VS Code Theme Color reference](https://code.visualstudio.com/api/references/theme-color)
 
-## Credits and distribution
+For visual review, open `examples/tide-journal.php` and `examples/tides.ts` in the development host. Try **Developer: Inspect Editor Tokens and Scopes**, Find, Quick Pick, terminal output and a side-by-side diff.
 
-Ember & Tide was created by Matthew Allen. The palettes draw inspiration from **Cinder Peak & Coastal Linen** by **michtesar**, originally ported from **Rex**. [Theme page](https://t3themes.com/themes/cinder-peak-coastal-linen/) · [Original JSON](https://github.com/SunkenInTime/t3-themes/blob/main/themes/cinder-peak-coastal-linen.json) · [Source repository](https://github.com/SunkenInTime/t3-themes)
+## Licence
 
-This build is available for local evaluation. The reference theme’s redistribution terms remain unverified. See the [project licence](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md) before public distribution.
+Ember & Tide 1.1.0 is available under the MIT licence. [MIT licence](LICENSE) · [Third-party notices and historical provenance](THIRD_PARTY_NOTICES.md)
 
 ## Release process
 
-1. Confirm public distribution clearance before the first Marketplace release. If the repository stays private, use publicly accessible HTTPS URLs for the images in the Marketplace README.
+1. Review any new third-party material and its notices before approving public distribution. Keep README images available over public HTTPS for the Marketplace.
 2. Update the version in `package.json` and `package-lock.json`, and record the changes in `CHANGELOG.md`. Open a release PR and wait for approval and CI to pass.
-3. After merging to `main`, tag the approved release commit with the same stable version and push that tag. For a release whose manifest version is `1.0.1`, run these commands on that commit.
+3. After merging to `main`, tag the approved release commit with the same stable version and push that tag. For a release whose manifest version is `1.1.0`, run these commands on that commit.
 
    ```sh
-   git tag -a v1.0.1 -m "Ember & Tide 1.0.1"
-   git push origin refs/tags/v1.0.1
+   git tag -a v1.1.0 -m "Ember & Tide 1.1.0"
+   git push origin refs/tags/v1.1.0
    ```
 
-The workflow checks that the tag points to a commit on `main`, that the version matches the manifest, and that both themes and the VSIX pass validation. It publishes that VSIX to the Marketplace using GitHub OIDC, then attaches the same workflow artifact to a GitHub release for the tag. It creates a draft when there is no release yet. Review the draft and publish it on GitHub when ready.
+The workflow checks that the tag points to a commit on `main`, that the version matches the manifest, and that all eight themes and the VSIX pass validation. It publishes that VSIX to the Marketplace using GitHub OIDC, then attaches the same workflow artifact to a GitHub release for the tag. It creates a draft when there is no release yet. Review the draft and publish it on GitHub when ready.
 
-To retry an approved release manually after `publish.yml` is on `main`, run `gh workflow run publish.yml --ref v1.0.1` using the existing tag. Branch runs and pull requests cannot publish. Retries skip an existing Marketplace version and preserve a VSIX that is already attached to the GitHub release.
+To retry an approved release manually after `publish.yml` is on `main`, run `gh workflow run publish.yml --ref v1.1.0` using the existing tag. Branch runs and pull requests cannot publish. Retries skip an existing Marketplace version and preserve a VSIX that is already attached to the GitHub release.
 
 ### Marketplace Trusted Publishing
 
