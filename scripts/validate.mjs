@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
+import { collection } from '../src/palettes/index.mjs';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
@@ -9,7 +10,12 @@ const read = path => readFileSync(file(path));
 const json = path => JSON.parse(read(path));
 const manifest = json('package.json');
 const lock = json('package-lock.json');
-const colorIds = new Set(json('scripts/workbench-color-ids.json'));
+// Leave high-contrast overlays and monochrome selection/search foregrounds unset.
+const optionalColorIds = new Set([
+  'contrastActiveBorder', 'contrastBorder', 'editor.findMatchHighlightForeground',
+  'editor.selectionForeground', 'terminal.selectionForeground'
+]);
+const colorIds = json('scripts/workbench-color-ids.json').filter(id => !optionalColorIds.has(id)).sort();
 const hex = /^#[0-9a-f]{6}(?:[0-9a-f]{2})?$/i;
 const opaqueHex = /^#[0-9a-f]{6}$/i;
 const scopeList = /^[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*(?: [A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)*$/;
@@ -21,7 +27,8 @@ const ansi = ['', 'Bright'].flatMap(variant => ansiNames.map(name => `terminal.a
 
 assert.equal(manifest.name, 'ember-and-tide');
 assert.equal(manifest.displayName, 'Ember & Tide');
-assert.match(manifest.publisher, /^[a-z0-9][a-z0-9-]+$/);
+assert.equal(manifest.publisher, 'matthewjrallen');
+assert.equal(manifest.license, 'MIT');
 assert.match(manifest.version, /^\d+\.\d+\.\d+$/);
 assert.match(manifest.engines.vscode, /^\^\d+\.\d+\.\d+$/);
 assert.equal(manifest.description.length > 0, true);
@@ -33,13 +40,25 @@ for (const key of ['main', 'browser', 'activationEvents', 'extensionDependencies
 assert.equal(lock.version, manifest.version);
 assert.equal(lock.name, manifest.name);
 assert.deepEqual(lock.packages[''].devDependencies, manifest.devDependencies);
-assert.deepEqual(manifest.contributes.themes.map(({ label, uiTheme }) => [label, uiTheme]), [
-  ['Ember & Tide Dark', 'vs-dark'],
-  ['Ember & Tide Light', 'vs']
+assert.equal(lock.packages[''].version, manifest.version);
+assert.equal(lock.packages[''].license, manifest.license);
+const registrations = collection.map(({ label, uiTheme, path }) => ({ label, uiTheme, path }));
+assert.deepEqual(manifest.contributes.themes, registrations);
+for (const field of ['label', 'path']) {
+  assert.equal(new Set(registrations.map(theme => theme[field])).size, registrations.length, `Repeated theme ${field}`);
+}
+assert(registrations.every(({ path, uiTheme }) => /^\.\/themes\/[a-z-]+-color-theme\.json$/.test(path)
+  && ['vs', 'vs-dark'].includes(uiTheme)), 'Invalid theme registration');
+assert.deepEqual(readdirSync(file('themes')).sort(), registrations.map(({ path }) => path.split('/').at(-1)).sort());
+const artwork = collection.flatMap(({ slug, appearance }) => [
+  `assets/palette-${slug}-${appearance}.png`, `assets/screenshots/${slug}-${appearance}.png`
 ]);
-const artwork = ['assets/palette-dark.png', 'assets/palette-light.png', 'assets/screenshots/dark.png', 'assets/screenshots/light.png'];
 for (const path of artwork) {
   assert.equal(read(path).subarray(1, 4).toString(), 'PNG', `Invalid PNG: ${path}`);
+}
+const readme = read('README.md').toString();
+for (const path of artwork) {
+  assert(readme.includes(`](${path})`), `Preview missing from README: ${path}`);
 }
 const icon = read(manifest.icon);
 assert.equal(icon.subarray(1, 4).toString(), 'PNG');
@@ -92,6 +111,15 @@ const textPairs = [
   ['terminal.foreground', 'terminal.background'],
   ['terminal.foreground', 'terminal.selectionBackground'],
   ['editor.findMatchForeground', 'editor.findMatchBackground'],
+  ['textLink.foreground', 'editor.background'],
+  ['textLink.foreground', 'sideBar.background'],
+  ['list.highlightForeground', 'list.activeSelectionBackground'],
+  ['editorSuggestWidget.focusHighlightForeground', 'editorSuggestWidget.selectedBackground'],
+  ['inlineChatInput.placeholderForeground', 'inlineChatInput.background'],
+  ['agentsChatInput.placeholderForeground', 'agentsChatInput.background'],
+  ['inputValidation.errorForeground', 'inputValidation.errorBackground'],
+  ['inputValidation.warningForeground', 'inputValidation.warningBackground'],
+  ['inputValidation.infoForeground', 'inputValidation.infoBackground'],
   ['problemsErrorIcon.foreground', 'panel.background'],
   ['problemsWarningIcon.foreground', 'panel.background'],
   ['gitDecoration.untrackedResourceForeground', 'sideBar.background'],
@@ -99,14 +127,6 @@ const textPairs = [
 ];
 
 const failures = [];
-const coveredFamilies = [
-  'activityBar', 'agent', 'breadcrumb', 'chat', 'commandCenter', 'debugIcon', 'diffEditor',
-  'editor', 'editorSuggestWidget', 'editorHoverWidget', 'editorStickyScroll', 'gitDecoration',
-  'inlineChat', 'input', 'list', 'markdownAlert', 'mergeEditor', 'minimap', 'notebook',
-  'notifications', 'panel', 'peekView', 'problemsErrorIcon', 'quickInput', 'scrollbarSlider',
-  'searchEditor', 'settings', 'sideBar', 'statusBar', 'tab', 'terminal', 'testing', 'titleBar'
-];
-let previousIds;
 for (const { label, path, uiTheme } of manifest.contributes.themes) {
   const theme = json(path);
   assert.equal(theme.$schema, 'vscode://schemas/color-theme');
@@ -114,16 +134,12 @@ for (const { label, path, uiTheme } of manifest.contributes.themes) {
   assert.equal(theme.type, uiTheme === 'vs-dark' ? 'dark' : 'light');
   assert.equal(theme.semanticHighlighting, true);
   const { colors, tokenColors, semanticTokenColors } = theme;
-  const ids = Object.keys(colors);
-  if (previousIds) assert.deepEqual(ids, previousIds, 'Variants must style the same workbench IDs');
-  previousIds = ids;
+  const ids = Object.keys(colors).sort();
+  assert.deepEqual(ids, colorIds, `${label} — workbench IDs differ from the documented registry`);
   for (const [key, color] of Object.entries(colors)) {
-    assert(colorIds.has(key), `Undocumented workbench colour: ${key}`);
     assert(hex.test(color), `Invalid workbench colour: ${key}`);
   }
-  for (const family of coveredFamilies) {
-    assert(ids.some(id => id.startsWith(family)), `Unstyled workbench family: ${family}`);
-  }
+  assert.equal(new Set(ansi.map(id => colors[id])).size, ansi.length, `${label} — duplicate ANSI colours`);
   const selectors = tokenColors.flatMap(rule => rule.scope);
   assert.equal(new Set(selectors).size, selectors.length, 'Repeated TextMate scope selector');
   for (const rule of tokenColors) {
@@ -196,8 +212,15 @@ if (process.argv.includes('--vsix')) {
     && vsixManifest.includes(`Publisher="${manifest.publisher}"`), 'VSIX identity does not match package.json');
   const packedManifest = JSON.parse(entry('extension/package.json'));
   assert.deepEqual(packedManifest, manifest);
-  for (const { path } of manifest.contributes.themes) {
-    assert.deepEqual(entry(`extension/${path.slice(2)}`), read(path));
+  const packedFiles = [
+    [manifest.icon, manifest.icon],
+    ['LICENSE.txt', 'LICENSE'],
+    ['THIRD_PARTY_NOTICES.md', 'THIRD_PARTY_NOTICES.md'],
+    ...artwork.map(path => [path, path]),
+    ...manifest.contributes.themes.map(({ path }) => [path.slice(2), path])
+  ];
+  for (const [packed, source] of packedFiles) {
+    assert.deepEqual(entry(`extension/${packed}`), read(source), `VSIX file differs from source: ${packed}`);
   }
-  console.log(`VSIX verified — ${entries.length} expected files and matching manifest and themes.`);
+  console.log(`VSIX verified — ${entries.length} expected files with matching manifest, themes and artwork.`);
 }

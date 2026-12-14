@@ -3,6 +3,7 @@
 ## Theme changes
 
 - Update the source palettes and mappings in `src/`, then run `npm run build` and commit the generated JSON in `themes/`.
+- Define new light and dark pairs in `src/palettes/collection.mjs`. Register both variants in `package.json` and add their README previews and swatches. Keep the original labels and contribution paths stable.
 - Use Node.js 22 or later. Before opening a PR, run `npm ci`, `npm run check:generated`, `npm run package` and `npm run validate:vsix`.
 - Keep the extension declarative. The only direct development dependency is the VS Code packager.
 

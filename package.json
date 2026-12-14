@@ -1,16 +1,16 @@
 {
   "name": "ember-and-tide",
   "displayName": "Ember & Tide",
-  "description": "A refined, warm dark theme and a calming coastal light theme, designed for comfortable, focused development.",
-  "version": "1.0.1",
+  "description": "Eight independently designed VS Code themes in four expressive light and dark colour families.",
+  "version": "1.1.0",
   "publisher": "matthewjrallen",
   "author": "Matthew Allen",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "MIT",
   "engines": { "vscode": "^1.100.0" },
   "categories": ["Themes"],
   "keywords": ["dark theme", "light theme", "wordpress", "php", "ember", "coastal"],
   "icon": "assets/icon.png",
-  "galleryBanner": { "color": "#1c1718", "theme": "dark" },
+  "galleryBanner": { "color": "#201b1c", "theme": "dark" },
   "repository": { "type": "git", "url": "https://github.com/matthewjrallen/ember-and-tide.git" },
   "bugs": { "url": "https://github.com/matthewjrallen/ember-and-tide/issues" },
   "homepage": "https://github.com/matthewjrallen/ember-and-tide#readme",
@@ -25,7 +25,13 @@
   "contributes": {
     "themes": [
       { "label": "Ember & Tide Dark", "uiTheme": "vs-dark", "path": "./themes/ember-and-tide-dark-color-theme.json" },
-      { "label": "Ember & Tide Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-light-color-theme.json" }
+      { "label": "Ember & Tide Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-light-color-theme.json" },
+      { "label": "Ember & Tide Amethyst Dark", "uiTheme": "vs-dark", "path": "./themes/ember-and-tide-amethyst-dark-color-theme.json" },
+      { "label": "Ember & Tide Amethyst Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-amethyst-light-color-theme.json" },
+      { "label": "Ember & Tide Golden Hour Dark", "uiTheme": "vs-dark", "path": "./themes/ember-and-tide-golden-hour-dark-color-theme.json" },
+      { "label": "Ember & Tide Golden Hour Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-golden-hour-light-color-theme.json" },
+      { "label": "Ember & Tide Verdant Dark", "uiTheme": "vs-dark", "path": "./themes/ember-and-tide-verdant-dark-color-theme.json" },
+      { "label": "Ember & Tide Verdant Light", "uiTheme": "vs", "path": "./themes/ember-and-tide-verdant-light-color-theme.json" }
     ]
   }
 }
