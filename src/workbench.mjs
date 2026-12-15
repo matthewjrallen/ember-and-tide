@@ -40,7 +40,7 @@ export function workbench(p) {
   set(p.overlay, `dropdown.listBackground button.secondaryBackground extensionButton.background`);
   set(p.code, `
     textCodeBlock.background textPreformat.background textBlockQuote.background welcomePage.tileBackground
-    settings.focusedRowBackground chat.slashCommandBackground
+    settings.focusedRowBackground
   `);
   set(p.hover, `
     button.secondaryHoverBackground list.hoverBackground toolbar.hoverBackground toolbar.activeBackground
@@ -84,7 +84,7 @@ export function workbench(p) {
     commandCenter.foreground menubar.selectionForeground checkbox.foreground settings.checkboxForeground
     settings.textInputForeground settings.numberInputForeground settings.dropdownForeground
     settings.headerForeground settings.settingsHeaderHoverForeground keybindingLabel.foreground
-    chat.slashCommandForeground inlineChat.foreground debugConsoleInputIcon.foreground
+    inlineChat.foreground debugConsoleInputIcon.foreground
   `);
   set(p.muted, `
     descriptionForeground disabledForeground activityBar.inactiveForeground activityBarTop.inactiveForeground
@@ -102,7 +102,7 @@ export function workbench(p) {
     list.highlightForeground list.focusHighlightForeground
     editorSuggestWidget.highlightForeground editorSuggestWidget.focusHighlightForeground editorHoverWidget.highlightForeground
     pickerGroup.foreground editorLineNumber.activeForeground terminalCursor.foreground terminalOverviewRuler.cursorForeground
-    extensionIcon.starForeground symbolIcon.referenceForeground
+    extensionIcon.starForeground symbolIcon.referenceForeground chat.slashCommandForeground
   `);
   set(p.accent, `
     activityBar.activeBorder activityBarTop.activeBorder tab.activeBorderTop panelTitle.activeBorder
@@ -133,7 +133,7 @@ export function workbench(p) {
   set(p.selection, `
     selection.background list.activeSelectionBackground
     quickInputList.focusBackground menu.selectionBackground editorSuggestWidget.selectedBackground
-    peekViewResult.selectionBackground checkbox.background inputOption.activeBackground
+    peekViewResult.selectionBackground checkbox.background inputOption.activeBackground chat.slashCommandBackground
   `);
   set(alpha(p.selection, 'ed'), `editor.selectionBackground terminal.selectionBackground`);
   set(p.text, `inputOption.activeForeground`);
@@ -239,7 +239,8 @@ export function workbench(p) {
   set(p.text, `debugView.stateLabelForeground debugView.exceptionLabelForeground terminalCommandGuide.foreground`);
   set(alpha(p.warning, '30'), `editor.stackFrameHighlightBackground`);
   set(alpha(p.info, '30'), `editor.focusedStackFrameHighlightBackground`);
-  set(p.link, `chat.avatarForeground chat.linesAddedForeground inlineChatInput.placeholderForeground`);
+  set(p.link, `chat.avatarForeground inlineChatInput.placeholderForeground`);
+  set(p.success, `chat.linesAddedForeground`);
   set(p.error, `chat.linesRemovedForeground`);
   set(p.raised, `chat.avatarBackground inlineChatInput.background notebook.outputContainerBackgroundColor`);
   set(p.border, `inlineChatInput.border notebook.outputContainerBorderColor notebook.cellToolbarSeparator`);

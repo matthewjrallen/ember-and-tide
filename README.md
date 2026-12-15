@@ -4,7 +4,7 @@ Ember & Tide is an independently designed collection of eight colour themes for 
 
 ## Ember & Tide
 
-Warm charcoal and coral in Dark. Linen, slate and coastal teal in Light. Both use herbal greens for strings and warm copper tones for numbers.
+Warm charcoal and volcanic orange in Dark. Linen, slate and coastal cyan in Light. Both use herbal greens for strings and warm copper tones for numbers.
 
 | Dark | Light |
 | --- | --- |
@@ -13,7 +13,7 @@ Warm charcoal and coral in Dark. Linen, slate and coastal teal in Light. Both us
 
 ## Amethyst
 
-Plum and lavender surfaces with violet controls, pink constants and cool blue function calls.
+Plum and lavender surfaces with electric violet controls, pink constants and cool blue function calls.
 
 | Dark | Light |
 | --- | --- |
@@ -22,7 +22,7 @@ Plum and lavender surfaces with violet controls, pink constants and cool blue fu
 
 ## Golden Hour
 
-Toasted neutrals and late-afternoon gold. The light variant pairs deep amber text with brighter gold focus indicators.
+Toasted neutrals and vivid golden yellow. The light variant pairs deep amber text with brighter gold focus indicators.
 
 | Dark | Light |
 | --- | --- |
@@ -31,7 +31,7 @@ Toasted neutrals and late-afternoon gold. The light variant pairs deep amber tex
 
 ## Verdant
 
-Quiet, grey-green surfaces with mint or emerald controls, leafy strings and cooler cyan function calls.
+Quiet, grey-green surfaces with emerald controls, leafy strings and cooler cyan function calls.
 
 | Dark | Light |
 | --- | --- |
@@ -40,10 +40,10 @@ Quiet, grey-green surfaces with mint or emerald controls, leafy strings and cool
 
 ## Install and choose a theme
 
-Requires VS Code 1.100 or later. Install Ember & Tide from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=matthewjrallen.ember-and-tide) when 1.1.0 is available, or build and install the VSIX locally.
+Requires VS Code 1.100 or later. Install Ember & Tide from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=matthewjrallen.ember-and-tide), or build and install the VSIX locally.
 
 ```sh
-code --install-extension ember-and-tide-1.1.0.vsix
+code --install-extension ember-and-tide-1.1.1.vsix
 ```
 
 You can also choose **Install from VSIX…** from the Extensions view menu. Open **Preferences: Color Theme** in the Command Palette, type **Ember & Tide**, and select any of the eight themes. The original **Ember & Tide Dark** and **Ember & Tide Light** retain their names.
@@ -64,7 +64,7 @@ Enable **Window: Auto Detect Color Scheme** and set **Workbench: Preferred Dark 
 
 The syntax system pairs TextMate scopes with semantic token colours for functions, classes, types, properties, parameters and other symbols. The rules cover PHP, mixed PHP and HTML in WordPress templates, CSS, SCSS, JavaScript, TypeScript, Swift, Python, SQL, Bash, Zsh, JSON, YAML, Markdown, XML and SVG. Nunjucks, Twig and indentation-based Sass use the grammar supplied by your installed language extension. Intelephense can provide semantic tokens for PHP symbols.
 
-The validator checks text contrast at 4.5:1 for syntax roles against the editor, current line and selection. It checks representative workbench states, all 16 ANSI colours and 3:1 focus and diagnostic indicators. Error, warning, information and Git states share their own semantic palette across each appearance.
+The validator checks text contrast at 4.5:1 for syntax roles against the editor, current line, selection and search highlights. It checks representative workbench states, including badges and chat controls, all 16 ANSI colours and 3:1 focus and diagnostic indicators. Error, warning, information and Git states share their own semantic palette across each appearance.
 
 ## Develop and contribute
 
@@ -87,22 +87,22 @@ For visual review, open `examples/tide-journal.php` and `examples/tides.ts` in t
 
 ## Licence
 
-Ember & Tide 1.1.0 is available under the MIT licence. [MIT licence](LICENSE) · [Third-party notices and historical provenance](THIRD_PARTY_NOTICES.md)
+Ember & Tide is available under the MIT licence. [MIT licence](LICENSE) · [Third-party notices and historical provenance](THIRD_PARTY_NOTICES.md)
 
 ## Release process
 
 1. Review any new third-party material and its notices before approving public distribution. Keep README images available over public HTTPS for the Marketplace.
 2. Update the version in `package.json` and `package-lock.json`, and record the changes in `CHANGELOG.md`. Open a release PR and wait for approval and CI to pass.
-3. After merging to `main`, tag the approved release commit with the same stable version and push that tag. For a release whose manifest version is `1.1.0`, run these commands on that commit.
+3. After merging to `main`, tag the approved release commit with the same stable version and push that tag. For a release whose manifest version is `1.1.1`, run these commands on that commit.
 
    ```sh
-   git tag -a v1.1.0 -m "Ember & Tide 1.1.0"
-   git push origin refs/tags/v1.1.0
+   git tag -a v1.1.1 -m "Ember & Tide 1.1.1"
+   git push origin refs/tags/v1.1.1
    ```
 
 The workflow checks that the tag points to a commit on `main`, that the version matches the manifest, and that all eight themes and the VSIX pass validation. It publishes that VSIX to the Marketplace using GitHub OIDC, then attaches the same workflow artifact to a GitHub release for the tag. It creates a draft when there is no release yet. Review the draft and publish it on GitHub when ready.
 
-To retry an approved release manually after `publish.yml` is on `main`, run `gh workflow run publish.yml --ref v1.1.0` using the existing tag. Branch runs and pull requests cannot publish. Retries skip an existing Marketplace version and preserve a VSIX that is already attached to the GitHub release.
+To retry an approved release manually after `publish.yml` is on `main`, run `gh workflow run publish.yml --ref v1.1.1` using the existing tag. Branch runs and pull requests cannot publish. Retries skip an existing Marketplace version and preserve a VSIX that is already attached to the GitHub release.
 
 ### Marketplace Trusted Publishing
 

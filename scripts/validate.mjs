@@ -102,6 +102,11 @@ const textPairs = [
   ['button.foreground', 'button.hoverBackground'],
   ['button.secondaryForeground', 'button.secondaryBackground'],
   ['button.secondaryForeground', 'button.secondaryHoverBackground'],
+  ['activityBarBadge.foreground', 'activityBarBadge.background'],
+  ['badge.foreground', 'badge.background'],
+  ['statusBarItem.prominentForeground', 'statusBarItem.prominentHoverBackground'],
+  ['checkbox.foreground', 'checkbox.selectBackground'],
+  ['radio.activeForeground', 'radio.activeBackground'],
   ['editorSuggestWidget.selectedForeground', 'editorSuggestWidget.selectedBackground'],
   ['editorHoverWidget.foreground', 'editorHoverWidget.background'],
   ['quickInputList.focusForeground', 'quickInputList.focusBackground'],
@@ -114,9 +119,12 @@ const textPairs = [
   ['textLink.foreground', 'editor.background'],
   ['textLink.foreground', 'sideBar.background'],
   ['list.highlightForeground', 'list.activeSelectionBackground'],
+  ['list.focusHighlightForeground', 'quickInputList.focusBackground'],
   ['editorSuggestWidget.focusHighlightForeground', 'editorSuggestWidget.selectedBackground'],
   ['inlineChatInput.placeholderForeground', 'inlineChatInput.background'],
   ['agentsChatInput.placeholderForeground', 'agentsChatInput.background'],
+  ['agentsUnreadBadge.foreground', 'agentsUnreadBadge.background'],
+  ['chat.slashCommandForeground', 'chat.slashCommandBackground'],
   ['inputValidation.errorForeground', 'inputValidation.errorBackground'],
   ['inputValidation.warningForeground', 'inputValidation.warningBackground'],
   ['inputValidation.infoForeground', 'inputValidation.infoBackground'],
@@ -179,7 +187,7 @@ for (const { label, path, uiTheme } of manifest.contributes.themes) {
       .filter(([, color]) => typeof color === 'string')
   ];
   for (const [name, color] of syntaxColors) {
-    for (const bg of ['editor.background', 'editor.lineHighlightBackground', 'editor.selectionBackground']) {
+    for (const bg of ['editor.background', 'editor.lineHighlightBackground', 'editor.selectionBackground', 'editor.findMatchHighlightBackground']) {
       check(`${name} on ${bg}`, color, background(bg));
     }
   }
@@ -187,6 +195,9 @@ for (const { label, path, uiTheme } of manifest.contributes.themes) {
     check(`Focus on ${bg}`, colors.focusBorder, background(bg), 3);
   }
   check('Active tab indicator', colors['tab.activeBorderTop'], background('tab.activeBackground'), 3);
+  check('Active activity bar indicator', colors['activityBar.activeBorder'], background('activityBar.background'), 3);
+  check('Active terminal tab indicator', colors['terminal.tab.activeBorder'], background('terminal.background'), 3);
+  check('Search match border', colors['editor.findMatchBorder'], background('editor.findMatchBackground'), 3);
   for (const id of ['editorError.foreground', 'editorWarning.foreground', 'editorInfo.foreground']) {
     check(id, colors[id], editor, 3);
   }

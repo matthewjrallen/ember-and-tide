@@ -28,10 +28,12 @@ function mix(base, tint, amount) {
 }
 
 function palette(variant, appearance) {
-  const { canvas, surface, chrome, text, muted, accent, secondary, selection } = variant;
+  const { canvas, surface, chrome, text, muted, accent, secondary, link = accent } = variant;
   const { semantic, terminal, onAction, shadow, brighten } = modes[appearance];
   const { error, warning, info, success } = semantic;
   const ansi = [muted, error, success, warning, terminal.blue, terminal.magenta, terminal.cyan, text];
+  const action = appearance === 'light' ? link : accent;
+  const selection = mix(canvas, accent, 0.17);
 
   return {
     ...variant, ...semantic, onAction, shadow,
@@ -41,10 +43,11 @@ function palette(variant, appearance) {
     border: mix(chrome, muted, 0.15),
     guide: mix(canvas, muted, 0.22),
     controlBorder: mix(chrome, muted, 0.74),
-    focus: variant.focus ?? accent,
-    action: accent,
-    actionHover: mix(accent, brighten, 0.12),
-    link: accent,
+    focus: accent,
+    action,
+    actionHover: mix(action, brighten, 0.12),
+    link,
+    selection,
     inactiveSelection: mix(canvas, selection, 0.6),
     find: mix(canvas, secondary, 0.18),
     findActive: mix(canvas, secondary, 0.24),
