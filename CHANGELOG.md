@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Refined the accent colours across all eight themes, led by volcanic orange in Ember & Tide Dark and deeper, saturated controls and links in the light variants.
+- Updated workbench highlights, search and selection tints, and selected syntax colours. Expanded contrast checks for search, badges, controls and chat.
+- Refreshed the VS Code screenshots, palette swatches and Marketplace icon.
+
 ## 1.1.0
 
 - Redesigned Ember & Tide Dark and Light with original cocoa, coral, linen and coastal teal palettes. Existing theme names and settings carry forward.
