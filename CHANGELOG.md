@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.2
+
+- Removed the borders between changed lines in Copilot and diff edits across all eight themes.
+
 ## 1.1.1
 
 - Refined the accent colours across all eight themes, led by volcanic orange in Ember & Tide Dark and deeper, saturated controls and links in the light variants.
