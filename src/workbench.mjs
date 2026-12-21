@@ -151,7 +151,7 @@ export function workbench(p) {
   set(p.line, `editor.lineHighlightBackground editorBracketMatch.background`);
   set(p.border, `chat.checkpointSeparator`);
   set(alpha(p.accent, '10'), `editor.foldBackground`);
-  set(transparent, `editor.lineHighlightBorder editorGroup.dropIntoPromptBorder terminalOverviewRuler.border`);
+  set(transparent, `editor.lineHighlightBorder diffEditor.insertedTextBorder diffEditor.removedTextBorder editorGroup.dropIntoPromptBorder terminalOverviewRuler.border`);
   set(alpha(p.controlBorder, '62'), `scrollbarSlider.background minimapSlider.background`);
   set(alpha(p.controlBorder, '89'), `scrollbarSlider.hoverBackground minimapSlider.hoverBackground notebookScrollbarSlider.hoverBackground`);
   set(alpha(p.controlBorder, 'bc'), `scrollbarSlider.activeBackground minimapSlider.activeBackground notebookScrollbarSlider.activeBackground`);
@@ -180,7 +180,7 @@ export function workbench(p) {
     terminalCommandDecoration.errorBackground
     debugIcon.breakpointForeground debugIcon.stopForeground debugIcon.disconnectForeground
     debugConsole.errorForeground testing.iconFailed testing.iconErrored testing.message.error.badgeForeground
-    inputValidation.errorBorder testing.message.error.badgeBorder debugExceptionWidget.border editorMarkerNavigationError.background diffEditor.removedTextBorder scmGraph.foreground2
+    inputValidation.errorBorder testing.message.error.badgeBorder debugExceptionWidget.border editorMarkerNavigationError.background scmGraph.foreground2
   `);
   set(p.warning, `
     list.warningForeground editorWarning.foreground problemsWarningIcon.foreground editorOverviewRuler.warningForeground
@@ -198,7 +198,7 @@ export function workbench(p) {
   `);
   set(p.success, `
     gitDecoration.addedResourceForeground gitDecoration.untrackedResourceForeground editorGutter.addedBackground
-    minimapGutter.addedBackground editorOverviewRuler.addedForeground diffEditor.insertedTextBorder
+    minimapGutter.addedBackground editorOverviewRuler.addedForeground
     terminalCommandDecoration.successBackground debugIcon.startForeground testing.iconPassed
     scmGraph.foreground4
   `);
